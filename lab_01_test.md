@@ -16,6 +16,9 @@
   - [Исправление ошибки](#исправление-ошибки)
     - [Просмотр изменений](#просмотр-изменений-1)
     - [Сохранение изменений](#сохранение-изменений-1)
+    - [Анализ истории](#анализ-истории)
+  - [Анализ истории изменений между двумя ревизиями](#анализ-истории-изменений-между-двумя-ревизиями)
+  - [Анализ истории изменений файла между двумя ревизиями](#анализ-истории-изменений-файла-между-двумя-ревизиями)
 
 
 ## Создание рабочей директории
@@ -319,3 +322,76 @@ $ git commit -m "Fix of an error."
 [master 33db0a2] Fix of an error.
  1 file changed, 6 insertions(+), 11 deletions(-)
 ```
+### Анализ истории
+```
+User@lvm-01 MINGW64 ~/zhizhin_lab_01
+$ git log
+commit 33db0a2bd0ea5deff08c1f1503f49c91d0351928 (HEAD -> master)
+Author: zhni23u172 <zhni23u172@student.bmstu.ru>
+Date:   Sat Feb 17 15:07:29 2024 +0300
+
+    Fix of an error.
+
+commit 8941223e5e307c8d655a12c4f2b45b4965cec542
+Author: zhni23u172 <zhni23u172@student.bmstu.ru>
+Date:   Sat Feb 17 15:03:23 2024 +0300
+
+    Added a test demonstrating an error.
+
+commit 00e45f9454f8bfa2057207edf73153342413b1ef
+Author: zhni23u172 <zhni23u172@student.bmstu.ru>
+Date:   Sat Feb 17 14:49:13 2024 +0300
+
+    Initial version of program was added.
+
+commit 89b9c477765c168b323f87df415d18285204980f
+Author: zhni23u172 <zhni23u172@student.bmstu.ru>
+Date:   Sat Feb 17 14:48:14 2024 +0300
+
+    .gitignore was added
+```
+Параметр *--name-status* позволяет показать историю коммитов репозитория с отображением затронутых файлов с метками (добавлен, изменен, удален)
+
+Пример вывода:
+```
+User@lvm-01 MINGW64 ~/zhizhin_lab_01
+$ git log --name-status
+commit 33db0a2bd0ea5deff08c1f1503f49c91d0351928 (HEAD -> master)
+Author: zhni23u172 <zhni23u172@student.bmstu.ru>
+Date:   Sat Feb 17 15:07:29 2024 +0300
+
+    Fix of an error.
+
+M       iarray.py
+
+commit 8941223e5e307c8d655a12c4f2b45b4965cec542
+Author: zhni23u172 <zhni23u172@student.bmstu.ru>
+Date:   Sat Feb 17 15:03:23 2024 +0300
+
+    Added a test demonstrating an error.
+
+M       main.py
+
+commit 00e45f9454f8bfa2057207edf73153342413b1ef
+Author: zhni23u172 <zhni23u172@student.bmstu.ru>
+Date:   Sat Feb 17 14:49:13 2024 +0300
+
+    Initial version of program was added.
+
+M       .gitignore
+A       iarray.py
+A       main.py
+
+commit 89b9c477765c168b323f87df415d18285204980f
+Author: zhni23u172 <zhni23u172@student.bmstu.ru>
+Date:   Sat Feb 17 14:48:14 2024 +0300
+
+    .gitignore was added
+
+A       .gitignore
+```
+## Анализ истории изменений между двумя ревизиями
+`git log {hist_start} {hist_end}`, где hist_start и hist_end - хэши ревизий, между которыми нужно просмотреть историю изменений.
+
+## Анализ истории изменений файла между двумя ревизиями
+`git log {hist_start} {hist_end} {filename}`, где hist_start и hist_end - хэши ревизий, а filename - название файла.
