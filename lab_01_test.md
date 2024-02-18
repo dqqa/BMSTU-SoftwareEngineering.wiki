@@ -391,7 +391,7 @@ Date:   Sat Feb 17 14:48:14 2024 +0300
 A       .gitignore
 ```
 ## Анализ истории изменений между двумя ревизиями
-`git log {hist_start} {hist_end}`, где hist_start и hist_end - хэши ревизий, между которыми нужно просмотреть историю изменений.
+`git log {hist_start}..{hist_end}`, где hist_start и hist_end - хэши ревизий, между которыми нужно просмотреть историю изменений.
 
 ## Анализ истории изменений файла между двумя ревизиями
-`git log {hist_start} {hist_end} {filename}`, где hist_start и hist_end - хэши ревизий, а filename - название файла.
+`git log {hist_start}..{hist_end} {filename}`, где hist_start и hist_end - хэши ревизий, а filename - название файла.
