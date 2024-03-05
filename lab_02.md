@@ -94,19 +94,20 @@ nik@nik-virtual-machine:~/Documents/OPI/lab_02$ git branch
 ### Исправление ошибки
 Исправленная функция выглядит так:
 ```py
-# Функция для создания массива, состоящего из положительных чисел
-def form_array(arr, n):
-  new_arr = arr
-  
-  i = 0
+# Функция для нахождения индекса максимального числа
+def get_max_pos(arr, n):
+  max = arr[0]
+
+  i = 1
+  j = 0 # Пропущенная строка
   while (i < n):
-    if (new_arr[i] < 0):
-      new_arr.pop(i)
-      n -= 1
-    else: # пропущенная строка в исходном тексте программы
-      i += 1
+    if (arr[i] > max):
+      max = arr[i]
+      j = i
     
-  return new_arr, n
+    i += 1
+
+  return j
 ```
 
 Фиксируем изменения.
